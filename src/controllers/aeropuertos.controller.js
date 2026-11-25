@@ -16,8 +16,10 @@ async function listar(req, res) {
 }
 
 async function crear(req, res) {
-  const aeropuerto = await Aeropuerto.create(crearSchema.parse(req.body));
-  res.status(201).json(toAeropuertoDTO(aeropuerto));
+  const datos = crearSchema.parse(req.body);
+  // Si el código ya existe se devuelve el registrado (no se duplica).
+  const [aeropuerto, creado] = await Aeropuerto.findOrCreate({ where: { codigo: datos.codigo }, defaults: datos });
+  res.status(creado ? 201 : 200).json(toAeropuertoDTO(aeropuerto));
 }
 
 module.exports = { listar, crear };

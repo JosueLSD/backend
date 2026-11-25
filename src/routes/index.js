@@ -44,7 +44,7 @@ router.get('/funciones', authenticate, funciones.listar);
 router.get('/aeronaves', authenticate, aeronaves.listar);
 router.post('/aeronaves', authenticate, authorize(ADMIN), aeronaves.crear);
 router.get('/aeropuertos', authenticate, aeropuertos.listar);
-router.post('/aeropuertos', authenticate, authorize(ADMIN), aeropuertos.crear);
+router.post('/aeropuertos', authenticate, authorize(...DESPACHO), aeropuertos.crear);
 
 // Vuelos. Editar el despacho es para todos menos el Visualizador, como en la plantilla.
 const EDITORES = ['Administrador', 'Piloto', 'Despachador'];

@@ -26,10 +26,10 @@ const includeTripulante = [
   { model: Funcion, as: 'funcion', attributes: ['id', 'nombre', 'puesto'] },
 ];
 
+// El grado puede escribirse libremente: si no existe en la tabla, se registra.
 async function resolverGrado(nombre) {
   if (!nombre) return null;
-  const grado = await Grado.findOne({ where: { nombre } });
-  if (!grado) throw new HttpError(400, `El grado "${nombre}" no existe`);
+  const [grado] = await Grado.findOrCreate({ where: { nombre }, defaults: { nombre } });
   return grado.id;
 }
 
