@@ -5,7 +5,7 @@ const { z } = require('zod');
 const { Op } = require('sequelize');
 const { Carpeta, Archivo, Enlace } = require('../models');
 const HttpError = require('../utils/httpError');
-const { subirObjeto, borrarObjetos, urlFirmada } = require('../utils/s3');
+const { subirObjeto, borrarObjetos, urlFirmada, descargarObjeto } = require('../utils/s3');
 
 // Archivos de la información de vuelo. Viven en S3; la base guarda la clave de cada uno.
 const TAMANO_MAX = 50 * 1024 * 1024;
@@ -227,6 +227,16 @@ async function urlArchivo(req, res) {
   res.json({ url });
 }
 
+// Contenido del archivo con la sesión (para el visor del maletín). La URL firmada no sirve aquí
+// porque el navegador no puede leerla como dato sin CORS en S3.
+async function contenidoArchivo(req, res) {
+  const archivo = await buscarArchivo(idSchema.parse(Number(req.params.id)));
+  const cuerpo = await descargarObjeto(archivo.ruta);
+  res.setHeader('Content-Type', archivo.mime || 'application/octet-stream');
+  res.setHeader('Cache-Control', 'private, no-store');
+  res.send(cuerpo);
+}
+
 // Busca archivos por nombre para agregarlos a los accesos del maletín de vuelo.
 async function buscarArchivos(req, res) {
   const q = String(req.query.q || '').trim().slice(0, 100);
@@ -263,6 +273,7 @@ module.exports = {
   renombrarArchivo,
   eliminarArchivo,
   urlArchivo,
+  contenidoArchivo,
   buscarArchivos,
   listarEnlaces,
   actualizarEnlace,

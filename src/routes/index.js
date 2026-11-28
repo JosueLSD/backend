@@ -89,6 +89,7 @@ router.put('/info/archivos/:id', authenticate, authorize(...DESPACHO), info.reno
 router.delete('/info/archivos/:id', authenticate, authorize(...DESPACHO), info.eliminarArchivo);
 router.get('/info/buscar-archivos', authenticate, info.buscarArchivos);
 router.get('/info/archivos/:id/url', authenticate, info.urlArchivo);
+router.get('/info/archivos/:id/contenido', authenticate, info.contenidoArchivo);
 router.get('/info/enlaces', authenticate, info.listarEnlaces);
 router.put('/info/enlaces/:clave', authenticate, authorize(...DESPACHO), info.actualizarEnlace);
 
