@@ -63,6 +63,10 @@ const despachoSchema = z.object({
   bitacora: z.record(z.string(), z.string().max(4000)).optional(),
   // Plan de vuelo (hoja P.V.): casillas y opciones de la pestaña 3.
   pv: z.record(z.string(), z.any()).optional(),
+  // Plan de vuelo: tipo elegido (tradicional con ida y vuelta, u OMC), vuelta tradicional y plan OMC.
+  pv_modalidad: z.enum(['TRADICIONAL', 'OMC']).optional(),
+  pv_vuelta: z.record(z.string(), z.any()).optional(),
+  pv_omc: z.record(z.string(), z.any()).optional(),
   // Formato de vuelo diario: cada campo del formulario es un texto.
   formato_diario: z.record(z.string(), z.string().max(1000)).optional(),
   // Maletín de vuelo: accesos directos a documentos de INFO DE VUELO (id y nombre al guardar).
