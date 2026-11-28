@@ -57,6 +57,8 @@ router.put('/vuelos/:id/ruta', authenticate, authorize(...EDITORES), vuelos.actu
 router.put('/vuelos/:id/dotacion', authenticate, authorize(...EDITORES), vuelos.actualizarDotacion);
 router.put('/vuelos/:id/despacho', authenticate, authorize(...EDITORES), vuelos.actualizarDespacho);
 router.post('/vuelos/:id/firma', authenticate, authorize('Administrador', 'Piloto'), vuelos.firmar);
+router.post('/vuelos/:id/visto-bueno', authenticate, authorize(...DESPACHO), vuelos.darVistoBueno);
+router.delete('/vuelos/:id/visto-bueno', authenticate, authorize(...DESPACHO), vuelos.quitarVistoBueno);
 router.delete('/vuelos/:id', authenticate, authorize(...DESPACHO), vuelos.eliminar);
 // Generación de PDF en el servidor: cualquier usuario autenticado.
 router.post('/pdf', authenticate, pdf.generar);

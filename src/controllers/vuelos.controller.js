@@ -266,6 +266,25 @@ async function firmar(req, res) {
   res.json(toVueloDTO(await obtenerVuelo(vuelo.id)));
 }
 
+// Visto bueno del despachador (V°B°): independiente de asegurar. Se guarda dentro del despacho.
+async function darVistoBueno(req, res) {
+  const vuelo = await buscarVuelo(req.params.id);
+  if (vuelo.estado === 'locked') throw new HttpError(409, 'El vuelo ya está asegurado');
+  const usuario = await Usuario.findByPk(req.usuario.id);
+  await vuelo.update({
+    despacho: { ...(vuelo.despacho || {}), visto_bueno: { por: usuario.nombre, fecha: new Date().toISOString() } },
+  });
+  res.json(toVueloDTO(await obtenerVuelo(vuelo.id)));
+}
+
+async function quitarVistoBueno(req, res) {
+  const vuelo = await buscarVuelo(req.params.id);
+  if (vuelo.estado === 'locked') throw new HttpError(409, 'El vuelo ya está asegurado');
+  const { visto_bueno: _quitado, ...resto } = vuelo.despacho || {};
+  await vuelo.update({ despacho: resto });
+  res.json(toVueloDTO(await obtenerVuelo(vuelo.id)));
+}
+
 // Solo se eliminan vuelos pendientes; los asegurados son registros históricos.
 async function eliminar(req, res) {
   const vuelo = await buscarVuelo(req.params.id);
@@ -292,6 +311,8 @@ module.exports = {
   actualizarDotacion,
   actualizarDespacho,
   firmar,
+  darVistoBueno,
+  quitarVistoBueno,
   desbloquear,
   eliminar,
 };
