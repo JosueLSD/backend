@@ -69,6 +69,8 @@ const despachoSchema = z.object({
   pv_omc: z.record(z.string(), z.any()).optional(),
   // Cartilla de entrenamiento elegida: tipo (id de la cartilla) y fecha (AAAA-MM-DD).
   cartilla: z.object({ tipo: z.string().max(120), fecha: z.string().max(10) }).partial().optional(),
+  // Dotación de la orden de vuelo como lista: función y tripulante (id) de cada fila.
+  dotacion_filas: z.array(z.object({ funcion: z.string().max(60), tripulante: z.string().max(20) })).max(40).optional(),
   // Formato de vuelo diario: cada campo del formulario es un texto.
   formato_diario: z.record(z.string(), z.string().max(1000)).optional(),
   // Maletín de vuelo: accesos directos a documentos de INFO DE VUELO (id y nombre al guardar).
